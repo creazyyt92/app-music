@@ -7,6 +7,7 @@ use App\Http\Middleware\IsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\ApiKeyController;
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/', [TrackController::class, 'index'])->name('tracks.index');
@@ -17,6 +18,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     })->name('dashboard');
 
     Route::resource('playlists', PlaylistController::class);
+    Route::resource('api-keys', ApiKeyController::class)->except(['show']);
 
     Route::middleware(IsAdmin::class)->group(function () {
         Route::prefix('tracks')->name('tracks.')->group(function () {
